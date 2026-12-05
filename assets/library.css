@@ -1,0 +1,57 @@
+html.library-root,html.library-root body{height:auto;min-height:100%;overflow:visible;overscroll-behavior:auto}
+.library-page{background:#090909;color:#fafafa}
+.library-page.nav-open,.library-page.newsletter-open,.library-page.detail-open{overflow:hidden}
+.library-main{width:100%;max-width:none;margin:0;padding:calc(var(--header-h) + 35px) 7vw 28px;min-height:100dvh}
+.library-heading{display:flex;justify-content:space-between;align-items:end;margin:0 0 30px;gap:12px}
+.library-heading h1,.detail-content h1{font:700 clamp(42px,6.8vw,112px)/1.05 Montserrat,sans-serif;letter-spacing:-.055em;margin:0 0 0 -.055em}
+.library-heading p{color:#aaa;font-size:15px;margin:0}
+.roster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.roster-card{position:relative;display:block;overflow:hidden;border:none;padding:0;aspect-ratio:3/4;background:#151515;color:white;text-align:left;cursor:pointer}
+.roster-card>img.portrait{width:100%;height:100%;object-fit:cover;transition:filter .45s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.roster-card::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000c,transparent 50%);pointer-events:none}
+.roster-card .roster-logo{position:absolute;z-index:1;bottom:42px;left:24px;max-width:65%;max-height:75px;object-fit:contain}
+.roster-card .roster-action{position:absolute;z-index:2;bottom:22px;right:20px;font-size:22px;width:44px;height:44px;padding:0;display:grid;place-items:center}
+.lib-glass{display:inline-flex;align-items:center;justify-content:center;gap:10px;color:#fff;border:var(--glass-border);border-radius:14px;background:var(--glass-surface);box-shadow:var(--glass-shadow);backdrop-filter:blur(3px) saturate(1.55);-webkit-backdrop-filter:blur(3px) saturate(1.55);padding:12px 20px;font:500 15px Jost,sans-serif;cursor:pointer;text-decoration:none;transition:background .3s ease,box-shadow .3s ease,color .3s ease}
+.lib-glass:hover,.lib-glass[aria-pressed=true]{background:#ffffff24;color:#fff}
+.lib-glass:focus-visible,.roster-card:focus-visible,.library-record:focus-visible{outline:2px solid white;outline-offset:4px}
+.library-tools{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.library-tools input{font:inherit;min-width:0;width:240px;max-width:100%;padding:13px 16px;border:var(--glass-border);border-radius:14px;background:var(--glass-surface);box-shadow:var(--glass-shadow);color:white}
+.library-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 20px}
+.library-record{border:none;background:none;color:white;text-align:left;padding:0;min-width:0;cursor:pointer;display:block}
+.library-record img{width:100%;aspect-ratio:1;object-fit:cover;display:block;transition:filter .3s}
+.library-record strong{display:block;font:600 16px/1.3 Montserrat,sans-serif;margin:12px 0 3px;overflow-wrap:anywhere}
+.library-record span{color:#aaa;font:400 14px Jost,sans-serif}
+.library-main .closing-footer{position:relative;left:auto;right:auto;bottom:auto;margin:64px 0 0}
+.full-detail{position:fixed;inset:0;margin:0;border:0;max-width:none;max-height:none;width:100%;height:100dvh;padding:0;background:#090909;color:#fafafa;overflow:auto;overscroll-behavior:contain;opacity:0;transform:translateY(18px) scale(.985);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.75,.2,1)}
+.full-detail.visible{opacity:1;transform:none}
+.full-detail::backdrop{background:#080808bb;backdrop-filter:blur(10px)}
+.detail-backdrop{position:fixed;inset:0;background-size:cover;background-position:center;filter:blur(40px) brightness(.45) saturate(.8);transform:scale(1.12);opacity:.65;pointer-events:none}
+.detail-backdrop::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0005,#0009)}
+.detail-top{position:sticky;top:0;z-index:4;display:flex;justify-content:space-between;padding:24px 7vw;pointer-events:none}
+.detail-top button{pointer-events:auto}
+.detail-close{width:48px;height:48px;padding:0;font-size:30px;line-height:1}
+.detail-content{position:relative;z-index:1;padding:30px 7vw 65px;max-width:1600px;margin:auto}
+.detail-artist{display:grid;grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);gap:6vw;align-items:start}
+.detail-portrait{width:100%;max-height:72dvh;aspect-ratio:4/5;object-fit:cover;display:block}
+.artist-detail-logo{display:block;max-width:min(85%,340px);max-height:90px;object-fit:contain;margin:0 0 24px}
+.detail-content h2{font:700 clamp(26px,3vw,44px)/1.1 Montserrat,sans-serif;letter-spacing:-.04em;margin:32px 0 22px}
+.detail-social{display:flex;flex-wrap:wrap;gap:8px}
+.detail-releases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 14px}
+.detail-music{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:6vw;min-height:65dvh}
+.detail-cover{width:100%;max-width:600px;aspect-ratio:1;object-fit:contain;box-shadow:0 25px 90px #0008}
+.detail-music h1{font-size:clamp(36px,5.2vw,84px);overflow-wrap:anywhere}
+.detail-artist-name{font:400 clamp(18px,2vw,28px) Jost,sans-serif;color:#ccc;margin:12px 0 32px}
+.platforms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.platforms a{justify-content:space-between;min-height:54px}
+.detail-original{margin-top:20px;display:inline-block;color:#ccc;text-decoration:underline}
+.library-page .nav a[aria-current=page]{color:white}
+@media(hover:hover){.roster-card:hover .portrait{filter:brightness(1.12);transform:scale(1.035)}.library-record:hover img{filter:brightness(1.15)}}
+@media(max-width:919px){.library-main{padding:calc(var(--header-h) + 20px) 24px 24px}.library-heading{margin-bottom:22px}.roster{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.roster-card .roster-logo{left:12px;bottom:22px;max-width:60%}.roster-card .roster-action{right:10px;bottom:12px;width:34px;height:34px}.library-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 12px}.library-tools{align-items:stretch;flex-direction:column}.library-tools input{width:100%}.detail-top{padding:14px 24px}.detail-content{padding:14px 24px 44px}.detail-artist,.detail-music{grid-template-columns:1fr;gap:22px;min-height:0}.detail-portrait{max-height:55dvh;aspect-ratio:4/3}.detail-cover{max-width:440px;margin:auto}.detail-releases{grid-template-columns:repeat(3,minmax(0,1fr))}.artist-detail-logo{max-height:65px}.library-main .closing-footer{margin-top:45px}}
+@media(max-width:540px){.roster{grid-template-columns:1fr}.roster-card{aspect-ratio:4/3}.roster-card .roster-logo{max-width:48%}.library-grid,.detail-releases{grid-template-columns:repeat(2,minmax(0,1fr))}.library-heading p{display:none}.filters .lib-glass{font-size:13px;padding:9px 12px}.platforms{grid-template-columns:1fr}.detail-music h1{font-size:42px}}
+@media(prefers-reduced-motion:reduce){.full-detail,.roster-card>img.portrait,.library-record img{transition:none}}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+html.library-root:has(body.nav-open),html.library-root:has(body.newsletter-open),html.library-root:has(body.detail-open){overflow:hidden}
+/* Override the original site's sticky-header offset on these fixed-header pages. */
+body.library-page main.library-main{margin:0;padding:calc(var(--header-h) + 35px) 7vw 28px}
+@media(max-width:919px){body.library-page main.library-main{padding:calc(var(--header-h) + 20px) 24px 24px}}

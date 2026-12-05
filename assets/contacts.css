@@ -1,0 +1,57 @@
+.contacts-experience{background:radial-gradient(ellipse at 82% 42%,#26282c 0,transparent 48%),radial-gradient(ellipse at 15% 65%,#181818 0,transparent 45%),#090909}
+body.contacts-experience main.contact-page{display:flex;flex-direction:column;min-height:100dvh;max-width:none;padding:calc(var(--header-h) + 28px) 7vw 0;margin:0}
+.contacts-experience .contacts-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:9vw;width:100%;max-width:1440px;margin:auto;padding:42px 0;flex:1}
+.contacts-experience .contacts-centered{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:25px;margin:0;padding:0;width:100%;min-width:0}
+.contacts-experience h1{font:700 clamp(48px,6vw,108px)/1 Montserrat,sans-serif;letter-spacing:-.055em;margin:0 0 18px;color:#fafafa}
+.contacts-experience .contact-row{display:flex;align-items:center;gap:17px;padding:0;margin:0;width:auto;max-width:100%;text-decoration:none;color:#f5f5f5;opacity:.85;transition:opacity .35s ease}
+.contacts-experience .contact-row:hover{opacity:1}
+.contacts-experience .contact-icon{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px}
+.contacts-experience .contact-icon svg{width:30px;height:30px}
+.contacts-experience .contact-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.contacts-experience .contact-label{font:400 14px Jost,sans-serif;color:#aaa}
+.contacts-experience .contact-handle{font:500 clamp(15px,1.4vw,21px) Jost,sans-serif;overflow-wrap:anywhere}
+.contacts-experience .contact-form-wrap{width:100%;max-width:none;margin:0;padding:0;background:none;border:0}
+.contacts-experience .contact-form-wrap h2{font:700 clamp(26px,3vw,46px)/1.1 Montserrat,sans-serif;letter-spacing:-.045em;margin:0 0 23px}
+.contacts-experience .contact-form{display:flex;flex-direction:column;gap:12px;width:100%;margin:0;position:relative}
+.contacts-experience .contact-form input:not([type=hidden]),.contacts-experience .contact-form textarea{box-sizing:border-box;display:block;width:100%;min-width:0;padding:17px 19px;margin:0;border:var(--glass-border);border-radius:14px;background:var(--glass-surface);box-shadow:var(--glass-shadow);backdrop-filter:blur(3px);font:400 16px Jost,sans-serif;color:#fff;transition:background .3s,border-color .3s;outline:none}
+.contacts-experience .contact-form textarea{min-height:145px;resize:vertical}
+.contacts-experience .contact-form input:focus,.contacts-experience .contact-form textarea:focus{background:#ffffff14;border-color:#aaa}
+.contacts-experience .contact-form #submitBtn{align-self:flex-start;min-width:148px;min-height:48px}
+.contacts-experience .closing-footer{margin:0;flex:none;width:100%}
+.contacts-experience .closing-footer-inner{border:0}
+.contacts-experience .contact-row:focus-visible{outline:2px solid white;outline-offset:5px}
+@media(max-width:919px){body.contacts-experience main.contact-page{padding:calc(var(--header-h) + 20px) 24px 0}.contacts-experience .contacts-columns{grid-template-columns:1fr;gap:40px;padding:18px 0 35px}.contacts-experience .contacts-centered{gap:18px}.contacts-experience h1{margin-bottom:8px}.contacts-experience .contact-form-wrap h2{margin-bottom:16px}}
+
+/* Remove the legacy contact section's viewport minimum, which added a second
+   scroll area underneath the shared header and footer. */
+.contacts-experience .contacts-columns{min-height:0}
+@media(min-width:920px){
+ body.contacts-experience main.contact-page{min-height:100dvh;box-sizing:border-box}
+ .contacts-experience .contacts-columns{flex:1 0 auto;padding:clamp(12px,3vh,42px) 0}
+ .contacts-experience .closing-footer{flex:0 0 auto}
+}
+@media(min-width:920px) and (max-height:760px){
+ body.contacts-experience main.contact-page{padding-top:var(--header-h)}
+ .contacts-experience .contacts-columns{padding:12px 0}
+ .contacts-experience .contacts-centered{gap:16px}
+ .contacts-experience h1{font-size:clamp(48px,6vw,75px);margin-bottom:8px}
+ .contacts-experience .contact-form-wrap h2{font-size:clamp(25px,3vw,36px);margin-bottom:14px}
+ .contacts-experience .contact-form{gap:9px}
+ .contacts-experience .contact-form input:not([type=hidden]),.contacts-experience .contact-form textarea{padding:11px 16px}
+ .contacts-experience .contact-form textarea{min-height:100px;height:clamp(100px,18vh,145px)}
+ .contacts-experience .closing-footer-inner{padding-top:12px;padding-bottom:12px}
+}
+
+/* Match the shared footer exactly, with no inherited bottom padding. */
+body.contacts-experience main.contact-page{padding-bottom:0}
+.contacts-experience .closing-footer-inner{padding-top:19.5px;padding-bottom:19.5px}
+@media(max-width:919px){.contacts-experience .closing-footer-inner{padding-top:14.5px;padding-bottom:14.5px}}
+@media(max-width:919.98px){
+ body.contacts-experience main.contact-page{padding:calc(var(--header-h) + 18px) 20px 0}
+ .contacts-experience .contacts-columns{gap:36px;padding:16px 0 32px}
+ .contacts-experience h1{font-size:clamp(40px,10vw,70px)}
+ .contacts-experience .contact-row{min-height:44px}
+ .contacts-experience .contact-form-wrap h2{text-align:left;font-size:clamp(24px,6vw,38px)}
+ .contacts-experience .contact-form #submitBtn{width:100%;min-height:48px}
+ .contacts-experience .contact-form textarea{min-height:140px}
+}

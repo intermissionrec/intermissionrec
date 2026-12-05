@@ -1,0 +1,144 @@
+body.cinematic-roster main.library-main{padding:0;display:block}
+.cinematic-roster .roster{height:100dvh;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.cinematic-roster .roster-card{height:100%;width:100%;aspect-ratio:auto}
+.cinematic-roster .roster-card>img.portrait{height:100%;width:100%;object-fit:cover}
+.cinematic-roster .roster-card::after{background:linear-gradient(0deg,#000c,transparent 58%),linear-gradient(180deg,#0009,transparent 25%)}
+.cinematic-roster .roster-card .roster-logo{left:50%;bottom:9%;transform:translateX(-50%);width:auto;max-width:65%;height:70px;object-fit:contain}
+.cinematic-roster .roster-card .roster-action{display:none}
+.cinematic-roster .roster:has(.roster-card:hover) .roster-card:not(:hover) .portrait{filter:brightness(.65)}
+.cinematic-roster .roster-card:hover .portrait{transform:none;filter:brightness(1.1)}
+.cinematic-roster .closing-footer{margin:0;padding:20px 7vw}
+.cinematic-roster .full-detail{transform:none;transition:opacity .35s ease;background:#080808}
+.cinematic-roster .full-detail .detail-top{position:fixed;inset:0 0 auto}
+.cinematic-roster .full-detail.artist-view .detail-backdrop{filter:none;transform:none;opacity:1;background-position:center 30%}
+.cinematic-roster .full-detail.artist-view .detail-backdrop::after{background:linear-gradient(90deg,#050505dc 0%,#05050565 42%,transparent 90%),linear-gradient(0deg,#050505 0%,#050505d9 24%,transparent 66%)}
+.cinematic-roster .full-detail.artist-view .detail-content{max-width:none;min-height:100dvh;padding:120px 7vw 36px;display:flex;align-items:stretch}
+.cinematic-profile{display:flex;flex-direction:column;justify-content:space-between;width:100%;gap:30px}
+.cinematic-identity{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-bottom:20px}
+.cinematic-identity .artist-detail-logo{max-width:min(52vw,410px);max-height:120px;margin:0 0 24px}
+.cinematic-discography h2{margin:0 0 16px;font-size:clamp(24px,2.5vw,38px)}
+.cinematic-records{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(116px,13vw,210px);gap:16px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;padding-bottom:6px}
+.cinematic-records::-webkit-scrollbar{display:none}
+.cinematic-records .library-record strong{font-size:14px;margin-top:8px}
+.cinematic-records .library-record span{font-size:12px}
+.discography-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.discography-controls{display:flex;gap:8px}
+.discography-controls button{width:42px;height:42px;padding:0}
+.artist-view .cinematic-profile{animation:profile-in .65s .15s both}
+@keyframes profile-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.artist-expand{position:fixed;z-index:99999;pointer-events:none;object-fit:cover;transition:all .55s cubic-bezier(.2,.75,.2,1)}
+@media(max-width:700px){.cinematic-roster .roster{height:auto;grid-template-columns:1fr}.cinematic-roster .roster-card{height:68dvh;min-height:300px}.cinematic-roster .roster-card:first-child{height:100dvh}.cinematic-roster .roster-card .roster-logo{bottom:10%;height:54px}.cinematic-roster .full-detail.artist-view .detail-content{padding:100px 24px 26px}.cinematic-roster .full-detail.artist-view .detail-backdrop{background-position:center}.cinematic-identity .artist-detail-logo{max-width:72vw;max-height:92px}.cinematic-records{grid-auto-columns:40vw;gap:12px}.cinematic-profile{gap:20px}}
+@media(prefers-reduced-motion:reduce){.artist-view .cinematic-profile{animation:none}.artist-expand{transition:none}}
+
+/* Keep the footer in the initial screen, below the full-width portraits. */
+body.cinematic-roster main.library-main{display:flex;flex-direction:column;min-height:100dvh;height:100dvh}
+.cinematic-roster .roster{height:auto;flex:1;min-height:0}
+.cinematic-roster .closing-footer{flex:none;padding:0 7vw;margin:0;background:#090909}
+.cinematic-roster .roster-card .roster-logo{bottom:8%;height:68px;object-position:center}
+.cinematic-roster .detail-top{justify-content:flex-end}
+.cinematic-roster .detail-back{display:none}
+.cinematic-roster .full-detail.artist-view .detail-backdrop{inset:0 0 0 55%;background-position:center;background-size:cover}
+.cinematic-roster .full-detail.artist-view .detail-backdrop::after{background:linear-gradient(90deg,#080808 0%,#08080840 20%,transparent 45%),linear-gradient(0deg,#080808bb,transparent 25%)}
+.cinematic-roster .full-detail.artist-view .detail-content{width:55%;margin:0;min-height:100dvh;padding:100px 3vw 48px 7vw}
+.cinematic-roster .cinematic-profile{min-width:0;justify-content:center;gap:48px}
+.cinematic-roster .cinematic-identity{flex:none;justify-content:flex-start;padding:0}
+.cinematic-roster .cinematic-identity .artist-detail-logo{max-width:min(35vw,340px);height:auto;max-height:105px;object-position:left center;margin:0 0 22px}
+.cinematic-roster .cinematic-records{grid-auto-columns:clamp(120px,13vw,200px)}
+.artist-social-icon{display:inline-grid;place-items:center;width:40px;height:40px;color:#e4e4e4;transition:color .3s ease,opacity .3s ease}
+.artist-social-icon svg{width:26px;height:26px;pointer-events:none}
+.artist-social-icon:hover{color:white;opacity:.7}
+.artist-social-icon:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:700px){
+ body.cinematic-roster main.library-main{height:auto}
+ .cinematic-roster .roster{flex:none}
+ .cinematic-roster .closing-footer{padding:0 24px}
+ .cinematic-roster .full-detail.artist-view .detail-backdrop{inset:0 0 auto;height:44dvh;background-position:center 29%}
+ .cinematic-roster .full-detail.artist-view .detail-backdrop::after{background:linear-gradient(0deg,#080808,transparent 65%)}
+ .cinematic-roster .full-detail.artist-view .detail-content{width:100%;min-height:100dvh;padding:36dvh 24px 30px}
+ .cinematic-roster .cinematic-profile{gap:26px}
+ .cinematic-roster .cinematic-identity .artist-detail-logo{max-width:72vw;max-height:80px}
+ .cinematic-roster .cinematic-records{grid-auto-columns:40vw}
+}
+
+/* The roster extends underneath the footer; no hard cutoff. */
+body.cinematic-roster main.library-main{position:relative}
+.cinematic-roster .roster{height:100dvh;flex:none}
+.cinematic-roster .closing-footer{position:absolute;inset:auto 0 0;z-index:6;background:linear-gradient(0deg,#080808 0%,#080808e0 42%,transparent 100%);padding:55px 7vw 0;pointer-events:none}
+.cinematic-roster .closing-footer-inner{border:0;pointer-events:auto}
+.cinematic-roster .roster-card .roster-logo{bottom:15%}
+/* Draw the same already-loaded portrait above the dialog's fast dark fade. */
+.cinematic-roster .full-detail.artist-view{background:#080808;opacity:1;transition:background-color .12s,opacity .12s}
+.cinematic-roster .full-detail.artist-view .detail-backdrop{display:none}
+.profile-moving-portrait{position:fixed;z-index:0;object-fit:cover;pointer-events:none;transition:left .55s cubic-bezier(.2,.75,.2,1),top .55s cubic-bezier(.2,.75,.2,1),width .55s cubic-bezier(.2,.75,.2,1),height .55s cubic-bezier(.2,.75,.2,1),object-position .55s cubic-bezier(.2,.75,.2,1);mask-image:linear-gradient(90deg,transparent,#000 20%)}
+.cinematic-roster .portrait-entering .profile-moving-portrait,.cinematic-roster .portrait-leaving .profile-moving-portrait{mask-image:none}
+.cinematic-roster .portrait-entering .detail-content,.cinematic-roster .portrait-entering .detail-top,.cinematic-roster .portrait-leaving .detail-content,.cinematic-roster .portrait-leaving .detail-top{opacity:0;pointer-events:none}
+.cinematic-roster .portrait-leaving{background:transparent!important}
+.cinematic-roster .portrait-leaving::backdrop{background:transparent;backdrop-filter:none}
+@media(max-width:700px){.cinematic-roster .roster{height:auto}.cinematic-roster .closing-footer{padding:45px 24px 0}.profile-moving-portrait{mask-image:linear-gradient(0deg,transparent,#000 25%)}}
+@media(prefers-reduced-motion:reduce){.profile-moving-portrait{transition:none}}
+
+/* Keep the dark surface and underlying roster fade in step on return. */
+.cinematic-roster .full-detail.artist-view.portrait-leaving{
+  transition:background-color .56s cubic-bezier(.25,.55,.25,1);
+}
+.cinematic-roster .full-detail.artist-view.portrait-leaving::backdrop{
+  transition:background-color .56s ease,backdrop-filter .56s ease;
+}
+.cinematic-roster .full-detail.artist-view.portrait-leaving .detail-content,
+.cinematic-roster .full-detail.artist-view.portrait-leaving .detail-top{
+  transition:opacity .22s ease;
+}
+.cinematic-roster .full-detail.artist-view.portrait-leaving .cinematic-profile{animation:none}
+
+/* Opening-only fade: darken the roster before moving the portrait. */
+.cinematic-roster .full-detail.artist-view.portrait-entering{
+  animation:artist-background-in .18s ease-out both;
+}
+.cinematic-roster .full-detail.artist-view.portrait-entering::backdrop{
+  background:transparent;
+  backdrop-filter:none;
+}
+@keyframes artist-background-in{from{background-color:transparent}to{background-color:#080808}}
+@media(prefers-reduced-motion:reduce){.cinematic-roster .full-detail.artist-view.portrait-entering{animation:none}}
+
+/* Mobile roster: equally weighted full-width editorial portraits. */
+@media(max-width:919.98px){
+ body.cinematic-roster main.library-main{height:auto;min-height:100dvh;padding:0}
+ .cinematic-roster .roster{height:auto;display:grid;grid-template-columns:1fr;gap:0;flex:none}
+ .cinematic-roster .roster-card,.cinematic-roster .roster-card:first-child{height:clamp(330px,67dvh,620px);min-height:0}
+ .cinematic-roster .roster-card .roster-logo{height:clamp(42px,8vw,62px);bottom:10%;max-width:72%}
+ .cinematic-roster .closing-footer{position:relative;inset:auto;padding:0 16px;background:#080808;pointer-events:auto}
+ .cinematic-roster .full-detail.artist-view .detail-content{width:100%;min-height:100dvh;padding:36dvh 22px 32px}
+ .cinematic-roster .cinematic-profile{gap:26px;justify-content:flex-start}
+ .cinematic-roster .cinematic-identity .artist-detail-logo{max-width:76vw;max-height:75px}
+ .cinematic-roster .cinematic-records{grid-auto-columns:clamp(135px,42vw,240px);gap:12px;scroll-snap-type:x proximity}
+ .cinematic-roster .cinematic-records .library-record{scroll-snap-align:start}
+ .cinematic-roster .detail-top{padding:12px 16px}
+ .cinematic-roster .detail-close{width:44px;height:44px}
+ .cinematic-roster .artist-social-icon{width:44px;height:44px}
+ .cinematic-roster .discography-heading h2{font-size:22px;margin:0}
+ .cinematic-roster .discography-heading{margin-bottom:12px}
+ .cinematic-roster .discography-controls button{width:38px;height:42px}
+ .profile-moving-portrait{mask-image:linear-gradient(0deg,transparent,#000 25%)}
+}
+@media(hover:none){.cinematic-roster .roster:has(.roster-card:hover) .roster-card:not(:hover) .portrait{filter:none}.cinematic-roster .roster-card:hover .portrait{filter:none}}
+
+/* Balance the three distinct wordmarks by perceived weight, not raw dimensions. */
+.cinematic-roster .roster-card .roster-logo{height:auto;width:clamp(140px,11.5vw,220px);max-width:58%;max-height:none;bottom:15%;object-position:center}
+.cinematic-roster .roster-card .roster-logo[alt="игра на думи"]{width:clamp(230px,19vw,360px);max-width:84%}
+.cinematic-roster .roster-card .roster-logo[alt="Leta Siren"]{width:clamp(155px,12.8vw,245px);max-width:64%}
+.cinematic-roster .cinematic-identity .artist-detail-logo{width:clamp(165px,14vw,260px);height:auto;max-width:65%;max-height:none}
+.cinematic-roster .cinematic-identity .artist-detail-logo[alt="игра на думи"]{width:clamp(260px,23vw,430px);max-width:95%}
+.cinematic-roster .cinematic-identity .artist-detail-logo[alt="Leta Siren"]{width:clamp(185px,15.5vw,290px);max-width:72%}
+@media(max-width:919.98px){
+ .cinematic-roster .roster-card .roster-logo{width:44%;max-width:230px;bottom:10%}
+ .cinematic-roster .roster-card .roster-logo[alt="игра на думи"]{width:75%;max-width:380px}
+ .cinematic-roster .roster-card .roster-logo[alt="Leta Siren"]{width:50%;max-width:255px}
+ .cinematic-roster .cinematic-identity .artist-detail-logo{width:44%;max-width:230px}
+ .cinematic-roster .cinematic-identity .artist-detail-logo[alt="игра на думи"]{width:75%;max-width:380px}
+ .cinematic-roster .cinematic-identity .artist-detail-logo[alt="Leta Siren"]{width:50%;max-width:255px}
+}
+
+@media(min-width:920px){.cinematic-roster .roster{grid-template-columns:repeat(var(--artist-count,3),minmax(0,1fr))}}
+.cinematic-roster .roster-card>img.portrait,.cinematic-roster .roster-card:hover .portrait{transform:scale(var(--artist-zoom,1))}
+.wordmark-fallback{display:block;color:#fff;font:700 clamp(22px,4vw,48px)/1.1 Montserrat,sans-serif;text-align:center;overflow-wrap:anywhere}
