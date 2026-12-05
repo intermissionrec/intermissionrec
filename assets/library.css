@@ -55,3 +55,8 @@ html.library-root:has(body.nav-open),html.library-root:has(body.newsletter-open)
 /* Override the original site's sticky-header offset on these fixed-header pages. */
 body.library-page main.library-main{margin:0;padding:calc(var(--header-h) + 35px) 7vw 28px}
 @media(max-width:919px){body.library-page main.library-main{padding:calc(var(--header-h) + 20px) 24px 24px}}
+
+/* Close controls: plain white X, keeping the original touch target. */
+.library-page .detail-top .detail-close{display:grid;place-items:center;background:none;border:0;box-shadow:none;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;color:#fff;font:500 30px/1 Jost,sans-serif;cursor:pointer;opacity:.8;transition:opacity .3s ease}
+.library-page .detail-top .detail-close:hover{opacity:1}
+.library-page .detail-top .detail-close:focus-visible{opacity:1;outline:2px solid white;outline-offset:2px}

@@ -39,7 +39,6 @@ navWrap.addEventListener('click',e=>{if(!e.target.closest('a')&&e.target===navWr
 mobile.addEventListener('change',()=>setMenu(false));setMenu(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('nav-open')){setMenu(false);toggle.focus({preventScroll:true})}});
 
-document.querySelector('.demo-newsletter').addEventListener('submit',e=>{e.preventDefault();document.querySelector('.demo-status').innerHTML='Това е демо версия. <a href="https://intermissionrec.com/">Абонирай се в оригиналния сайт.</a>'});
 const gallery=document.querySelector('.release-gallery'),covers=[...gallery.querySelectorAll('.release-cover')],dots=[...document.querySelectorAll('[data-release-dot]')],releaseMeta=document.querySelector('.release-meta'),listen=document.querySelector('.release-listen'),catalogue=document.querySelector('.catalogue');let focusedRelease=0;
 const releaseAmbient=catalogue.querySelector('.release-ambient');
 const ambientArt=covers.map((cover,index)=>{
@@ -133,6 +132,7 @@ function setupNewsletterForm(config) {
 }
 
 
+setupNewsletterForm({formId:'homeNewsletterForm',startTimeId:'homeNewsletterStartTime',submitBtnId:'homeNewsletterSubmitBtn',statusId:'homeNewsletterStatus',iframeId:'home_newsletter_hidden_iframe'});
 setupNewsletterForm({formId:'newsletterForm',startTimeId:'newsletterStartTime',submitBtnId:'newsletterSubmitBtn',statusId:'newsletterStatus',iframeId:'newsletter_hidden_iframe'});
 
 // Reserve the same space for the title and description on every feature,
