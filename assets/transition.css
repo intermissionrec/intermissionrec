@@ -1,0 +1,16 @@
+/* One continuous mark, never re-created between redesigned routes. */
+#intro-overlay{isolation:isolate}
+.intro-playing:not(.intro-docking) .intro-mark{animation:none}
+.intro-outgoing #intro-overlay{visibility:visible;pointer-events:auto;animation:none}
+.intro-outgoing .intro-mark{animation:none}
+.intro-outgoing .fixed-head .hero-logo{opacity:0!important}
+.intro-undocking .intro-dim{opacity:0;transition:none}
+.intro-undocking .intro-mark{transform:translate3d(var(--dock-x),var(--dock-y),0) scale(var(--dock-scale));transition:none}
+.intro-undocking .intro-mark canvas{opacity:0;transition:none}
+.intro-undocking .intro-mark img{opacity:1;transition:none}
+.intro-outgoing:not(.intro-undocking) .intro-mark{transform:none}
+.intro-outgoing:not(.intro-undocking) .intro-dim{opacity:1;transition-duration:.55s}
+.intro-outgoing:not(.intro-undocking) .intro-mark{transition-duration:.65s}
+.intro-outgoing:not(.intro-undocking) .intro-mark canvas{transition:opacity .22s ease .18s}
+.intro-outgoing:not(.intro-undocking) .intro-mark img{transition:opacity .22s ease .18s}
+@media(prefers-reduced-motion:reduce){#intro-overlay{display:none!important}}

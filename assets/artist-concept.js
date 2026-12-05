@@ -1,4 +1,11 @@
 (()=>{
+const scope=window.IMTransition?.scope||{
+ on:(target,type,fn,opts)=>target.addEventListener(type,fn,opts),
+ timeout:window.setTimeout.bind(window),clearTimeout:window.clearTimeout.bind(window),
+ frame:window.requestAnimationFrame.bind(window),guard:fn=>fn
+};
+const setTimeout=scope.timeout,clearTimeout=scope.clearTimeout,requestAnimationFrame=scope.frame;
+(()=>{
 const page=document.querySelector('.library-main').dataset.page,dialog=document.getElementById('detail'),content=document.getElementById('detail-content'),backdrop=dialog.querySelector('.detail-backdrop'),back=dialog.querySelector('.detail-back');
 let stack=[],lastFocus=null,closeTimer,expanding=false,profilePortrait=null;
 const portraitTarget=()=>({left:(innerWidth>919?innerWidth*.55:0)+'px',top:'0px',width:(innerWidth>919?innerWidth*.45:innerWidth)+'px',height:(innerWidth>919?innerHeight:innerHeight*.44)+'px'});
@@ -68,11 +75,13 @@ if(page==='artists'){
     if(reduce.matches){move();expanding=false;}else{setTimeout(move,190);setTimeout(()=>{expanding=false},775)}
    };roster.append(b)
  });
- addEventListener('resize',()=>{if(profilePortrait&&dialog.open&&!expanding)Object.assign(profilePortrait.style,portraitTarget())});
+ scope.on(window,'resize',()=>{if(profilePortrait&&dialog.open&&!expanding)Object.assign(profilePortrait.style,portraitTarget())});
 
 }else{
  let filter='Всички';const grid=document.getElementById('release-grid'),filters=document.getElementById('filters'),search=document.getElementById('search-releases');
  function refresh(){const q=search.value.trim().toLowerCase();const list=releases.filter(r=>(filter==='Всички'||r.mainArtist===filter)&&(!q||(r.title+' '+r.artist).toLowerCase().includes(q)));grid.replaceChildren(...list.map(record));document.getElementById('no-releases').hidden=!!list.length;[...filters.children].forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===filter)))}
  ['Всички',...artists.map(a=>a.name)].forEach(name=>{const b=element('button','lib-glass',name);b.type='button';b.onclick=()=>{filter=name;refresh()};filters.append(b)});search.addEventListener('input',refresh);refresh();
 }
+})();
+
 })();

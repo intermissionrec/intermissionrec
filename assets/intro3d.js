@@ -24,7 +24,7 @@ function loadModel() {
 // for this before hiding the overlay - otherwise, on a slow
 // connection, the overlay could disappear before the model has
 // actually appeared in it.
-window.__logoModelReady = loadModel();
+
 
 // The exported mesh isn't centered at its own local origin, so
 // rotating it directly would make it visibly wobble/orbit rather than
@@ -138,35 +138,47 @@ function easeOutQuad(t) {
 }
 
 async function runIntro(){
- const canvas=document.querySelector('.intro-mark canvas');
- if(!canvas||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const {scene,camera,renderer}=createScene(canvas);
- try{
- const source=await loadModel();
- if(document.documentElement.classList.contains('intro-docking')||document.documentElement.classList.contains('intro-done')){renderer.dispose();return}
- const {pivot,depthAxis,upAxis}=createCenteredInstance(source);scene.add(pivot);addLighting(scene,depthAxis);fitCameraToObject(camera,pivot,depthAxis,upAxis);resizeRendererToCanvas(renderer,camera,canvas);
- document.documentElement.classList.add('intro-model-ready');
- const root=document.documentElement;
- let startTs;
- try{startTs=Number(sessionStorage.getItem('logoSpinStart'));if(!startTs){startTs=Date.now();sessionStorage.setItem('logoSpinStart',String(startTs))}}catch{startTs=Date.now()}
- let running=false,frontLocked=false;
- const finishAt=startTs+Math.ceil((Date.now()+700-startTs)/2000)*2000;
- function frame(){
-   if(!root.classList.contains('intro-playing')&&!root.classList.contains('intro-outgoing')){running=false;return}
-   const now=Date.now(),outgoing=root.classList.contains('intro-outgoing');
-   const shouldDock=!outgoing&&!frontLocked&&now>=finishAt;
-   if(shouldDock)frontLocked=true;
-   const t=frontLocked&&!outgoing?0:((now-startTs)%2000)/2000;
-   pivot.rotation[upAxis]=-t*Math.PI*2;
-   renderer.render(scene,camera);
-   if(shouldDock)window.finishIntro?.();
-   requestAnimationFrame(frame);
- }
- function resume(){if(!running){running=true;requestAnimationFrame(frame)}}
- window.resumeIntroSpin=resume;
- resume();
-
-
- }catch(e){renderer.dispose();window.finishIntro?.()}
+  const app=window.IMTransition,canvas=document.querySelector('.intro-mark canvas');
+  if(!app||!canvas||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const source=await loadModel();
+  const {scene,camera,renderer}=createScene(canvas);
+  const {pivot,depthAxis,upAxis}=createCenteredInstance(source);
+  scene.add(pivot);addLighting(scene,depthAxis);fitCameraToObject(camera,pivot,depthAxis,upAxis);
+  const root=document.documentElement;
+  let raf=0,angle=0,last=0,pending=null;
+  const turn=Math.PI*2,period=2000;
+  function draw(){pivot.rotation[upAxis]=-angle;renderer.render(scene,camera)}
+  function tick(t){
+    if(!raf)return;
+    const delta=last?Math.min(t-last,100):0;last=t;
+    const before=angle;
+    angle+=delta*turn/period;
+    if(pending&&t>=pending.earliest&&Math.floor(angle/turn)>Math.floor(before/turn)){
+      angle=0;draw();const finish=pending.resolve;pending=null;raf=0;last=0;finish();return;
+    }
+    if(angle>turn*100)angle%=turn;
+    draw();raf=requestAnimationFrame(tick);
+  }
+  app.spin={
+    start(){
+      if(raf)return;
+      resizeRendererToCanvas(renderer,camera,canvas);draw();
+      root.classList.add('intro-model-ready');
+      last=0;raf=requestAnimationFrame(tick);
+    },
+    front(minimum=0){
+      return new Promise(resolve=>{
+        if(pending)pending.resolve();
+        pending={resolve,earliest:performance.now()+minimum};
+      });
+    },
+    stop(){
+      if(raf)cancelAnimationFrame(raf);
+      raf=0;last=0;angle=0;
+      if(pending){pending.resolve();pending=null}
+      draw();
+    }
+  };
+  // Late model downloads stay invisible until the next intentional transition.
 }
-runIntro().catch(()=>window.finishIntro?.());
+runIntro().catch(err=>console.warn('3D logo fallback:',err));

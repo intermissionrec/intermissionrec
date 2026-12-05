@@ -1,3 +1,10 @@
+(()=>{
+const scope=window.IMTransition?.scope||{
+ on:(target,type,fn,opts)=>target.addEventListener(type,fn,opts),
+ timeout:window.setTimeout.bind(window),clearTimeout:window.clearTimeout.bind(window),
+ frame:window.requestAnimationFrame.bind(window),guard:fn=>fn
+};
+const setTimeout=scope.timeout,clearTimeout=scope.clearTimeout,requestAnimationFrame=scope.frame;
 const toggle=document.querySelector('.mobile-nav-toggle'),navWrap=document.querySelector('.nav-wrap'),backdrop=document.querySelector('.mobile-nav-backdrop'),mobile=matchMedia('(max-width:919.98px)');
 const toggleHome=toggle.parentElement,navHome=navWrap.parentElement,backdropHome=backdrop.parentElement;
 function setMenu(open){
@@ -23,8 +30,8 @@ function setMenu(open){
 toggle.addEventListener('click',()=>setMenu(!document.body.classList.contains('nav-open')));
 backdrop.addEventListener('click',()=>setMenu(false));
 navWrap.addEventListener('click',e=>{if(!e.target.closest('a')&&e.target===navWrap)setMenu(false)});
-mobile.addEventListener('change',()=>setMenu(false));setMenu(false);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('nav-open')){setMenu(false);toggle.focus({preventScroll:true})}});
+scope.on(mobile,'change',()=>setMenu(false));setMenu(false);
+scope.on(document,'keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('nav-open')){setMenu(false);toggle.focus({preventScroll:true})}});
 
 
 const newsletterOverlay=document.getElementById('newsletterModalOverlay'),newsletterTrigger=document.querySelector('.closing-newsletter'),newsletterClose=document.getElementById('newsletterModalCloseBtn');
@@ -83,7 +90,7 @@ function setupNewsletterForm(config) {
     }, 12000);
   });
 
-  window.addEventListener('message', (event) => {
+  scope.on(window,'message', (event) => {
     if (!event.data || event.data.type !== 'newsletterSubscribeResult') return;
     // Only react if this message actually came from THIS form's own
     // hidden iframe - with two independent newsletter forms possibly
@@ -110,3 +117,5 @@ function setupNewsletterForm(config) {
 
 setupNewsletterForm({formId:'newsletterForm',startTimeId:'newsletterStartTime',submitBtnId:'newsletterSubmitBtn',statusId:'newsletterStatus',iframeId:'newsletter_hidden_iframe'});
 
+
+})();

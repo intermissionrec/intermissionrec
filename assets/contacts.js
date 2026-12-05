@@ -1,3 +1,10 @@
+(()=>{
+const scope=window.IMTransition?.scope||{
+ on:(target,type,fn,opts)=>target.addEventListener(type,fn,opts),
+ timeout:window.setTimeout.bind(window),clearTimeout:window.clearTimeout.bind(window),
+ frame:window.requestAnimationFrame.bind(window),guard:fn=>fn
+};
+const setTimeout=scope.timeout,clearTimeout=scope.clearTimeout,requestAnimationFrame=scope.frame;
     document.getElementById('startTime').value = Date.now();
 
     var submitBtn = document.getElementById('submitBtn');
@@ -36,7 +43,7 @@
     // The Worker's response is a tiny page that posts the real result back
     // to us - this is how we know success vs failure, since we can't read
     // the iframe's content directly (it's a different domain).
-    window.addEventListener('message', function (event) {
+    scope.on(window,'message', function (event) {
       if (event.origin !== 'https://mail.intermissionrec.com' || event.source !== document.getElementById('hidden_iframe').contentWindow || !event.data || event.data.type !== 'contactFormResult') return;
 
       resetButton();
@@ -54,3 +61,4 @@
       }
     });
   
+})();
