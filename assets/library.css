@@ -60,3 +60,24 @@ body.library-page main.library-main{margin:0;padding:calc(var(--header-h) + 35px
 .library-page .detail-top .detail-close{display:grid;place-items:center;background:none;border:0;box-shadow:none;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;color:#fff;font:500 30px/1 Jost,sans-serif;cursor:pointer;opacity:.8;transition:opacity .3s ease}
 .library-page .detail-top .detail-close:hover{opacity:1}
 .library-page .detail-top .detail-close:focus-visible{opacity:1;outline:2px solid white;outline-offset:2px}
+
+/* Explicitly reset native mobile button rendering, including iOS Safari. */
+html body.library-page dialog.full-detail .detail-top button.detail-close,
+html body.library-page dialog.full-detail .detail-top button.detail-close:is(:hover,:active,:focus,:focus-visible){
+  -webkit-appearance:none !important;
+  appearance:none !important;
+  background:transparent !important;
+  background-image:none !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+  -webkit-tap-highlight-color:transparent;
+}
+html body.library-page dialog.full-detail .detail-top button.detail-close::before,
+html body.library-page dialog.full-detail .detail-top button.detail-close::after{
+  content:none !important;
+}
