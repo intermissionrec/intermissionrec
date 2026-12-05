@@ -1,0 +1,11 @@
+html.library-root.blog-root,html.library-root.blog-root body{height:100%;min-height:0;overflow:hidden;overscroll-behavior:none}
+body.library-page.blog-experience main.blog-page{box-sizing:border-box;height:100dvh;min-height:0;display:flex;flex-direction:column;padding:calc(var(--header-h) + 28px) 7vw 0;margin:0;overflow:hidden}
+.blog-experience .blog-band{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:clamp(12px,4vh,40px) 0;background:transparent;align-items:flex-start}
+.blog-experience .blog-inner{margin:auto 0;width:min(100%,820px)}
+.blog-experience .blog-page .closing-footer{flex:none;width:100%;margin:0}
+.blog-experience .closing-footer-inner{border:0}
+@media(max-width:919px){
+ body.library-page.blog-experience main.blog-page{padding:calc(var(--header-h) + 18px) 20px 0}
+ .blog-experience .blog-inner{gap:24px}
+ .blog-experience .blog-band{padding:12px 0}
+}
