@@ -277,6 +277,13 @@
       flex:1 0 auto;min-height:0;align-items:center;
       padding:clamp(10px,2vh,24px) 0;background:transparent;
     }
+    /* Match the game's opaque canvas (#060606) across the entire page. */
+    html:has(body.error-404),body.library-page.error-404,
+    body.library-page.error-404 main.error-404-page,
+    .error-404-page .error-404-band,.error-404-page .error-404-game{
+      background:#060606;
+    }
+    .error-404-page .error-404-game{border:0;box-shadow:none;border-radius:0}
     .error-404-page .error-404-inner{width:min(100%,1200px)}
     .error-404-page .closing-footer{flex:none;width:100%;margin:0}
     .error-404-page .closing-footer-inner{border:0}
