@@ -3,6 +3,7 @@
 if(window.IMTransition)return;
 const root=document.documentElement,overlay=document.querySelector('#intro-overlay'),mark=overlay?.querySelector('.intro-mark');
 if(!overlay||!mark)return;
+const dim=overlay.querySelector('.intro-dim');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const softEnabled=!!document.querySelector('link[href="/assets/transition.css"]');
 const routes=new Set(['/','/artists/','/music/','/contacts/','/blog/']);
@@ -21,6 +22,24 @@ function makeScope(){
     dispose(){controller.abort();timers.forEach(clearTimeout);frames.forEach(cancelAnimationFrame);timers.clear();frames.clear()}
   };
 }
+// Keep the static mark underneath the front-facing 3D frame during the
+// handoff. Fading both layers simultaneously exposes the dark background.
+const handoffStyle=document.createElement('style');
+handoffStyle.textContent=`
+html.intro-playing .intro-mark,html.intro-outgoing #intro-overlay{animation:none!important}
+/* Animate the dim layer itself, independently of the logo and page styles. */
+html #intro-overlay .intro-dim{opacity:1;transition:opacity .65s ease-in-out!important;will-change:opacity}
+html.intro-undocking #intro-overlay .intro-dim{opacity:0;transition:none!important}
+html.intro-docking #intro-overlay .intro-dim{opacity:0;transition:opacity 1.2s cubic-bezier(.42,0,.25,1)!important}
+html.intro-model-ready .intro-mark img{transition:none!important}
+html.intro-model-ready.intro-docking .intro-mark img{opacity:1!important}
+html.intro-model-ready.intro-docking .intro-mark canvas{opacity:0;transition:opacity .48s ease .32s}
+html.intro-model-ready.intro-outgoing .intro-mark img{opacity:1!important}
+html.intro-model-ready.intro-outgoing.intro-spin-visible .intro-mark img{opacity:0!important}
+html.intro-model-ready.intro-outgoing:not(.intro-undocking) .intro-mark canvas{opacity:1;transition:opacity .22s ease .18s}
+html.intro-model-ready.intro-outgoing.intro-undocking .intro-mark canvas{opacity:0;transition:none}
+`;
+document.head.append(handoffStyle);
 const app=window.IMTransition={scope:makeScope(),spin:null};
 root.classList.add('intro-playing');
 let busy=true,activeURL=location.href,transitionSpin=null;
@@ -33,17 +52,66 @@ function dockCoordinates(){
   mark.style.setProperty('--dock-y',(rect.top+rect.height/2-innerHeight/2)+'px');
   mark.style.setProperty('--dock-scale',String(rect.width/(mark.offsetWidth||150)));
 }
-function resetClasses(){root.classList.remove('intro-playing','intro-docking','intro-outgoing','intro-undocking');root.classList.add('intro-done')}
+function resetClasses(){root.classList.remove('intro-playing','intro-docking','intro-outgoing','intro-undocking','intro-spin-visible');root.classList.add('intro-done')}
+// Decode the actual visible hero image before removing the opaque overlay.
+function waitForImage(img){
+  if(img.complete)return img.naturalWidth&&img.decode?img.decode().catch(()=>{}):Promise.resolve();
+  if(img.decode)return img.decode().catch(()=>{});
+  return new Promise(resolve=>{
+    img.addEventListener('load',resolve,{once:true});
+    img.addEventListener('error',resolve,{once:true});
+  });
+}
+async function waitForVisibleContent(){
+  const hero=document.querySelector('.scene.active');
+  const main=document.querySelector('main');
+  const area=hero||main;
+  const images=new Set();
+  if(area){
+    for(const img of area.querySelectorAll('img')){
+      const r=img.getBoundingClientRect();
+      if(hero||(r.width&&r.height&&r.bottom>0&&r.top<innerHeight)){
+        if(img.loading==='lazy')img.loading='eager';
+        images.add(img);
+      }
+    }
+  }
+  // The desktop hero also has a CSS background; decode it even when the
+  // image element is hidden on a particular viewport.
+  if(hero){
+    for(const back of hero.querySelectorAll('.back')){
+      const url=getComputedStyle(back).backgroundImage.match(/url\(["']?(.+?)["']?\)/)?.[1];
+      if(url&&!Array.from(images).some(img=>img.src===url||img.currentSrc===url)){
+        const img=new Image();img.src=url;images.add(img);
+      }
+    }
+  }
+  // A broken or stalled image must not trap visitors on the loading screen.
+  await Promise.race([Promise.allSettled([...Array.from(images,waitForImage),document.fonts?.ready||Promise.resolve()]),pause(6500)]);
+  await nextFrame();
+}
+async function finishBackgroundFade(){
+  if(!dim){await pause(1250);return}
+  await new Promise(resolve=>{
+    const done=()=>{clearTimeout(timer);dim.removeEventListener('transitionend',end);resolve()};
+    const end=e=>{if(e.target===dim&&e.propertyName==='opacity')done()};
+    const timer=setTimeout(done,1350);
+    dim.addEventListener('transitionend',end);
+  });
+}
 async function reveal(initial=false){
   if(reduced.matches){resetClasses();busy=false;return}
   // If the model/CDN is slow, use a stable static fallback for this entrance.
   if(initial&&!app.spin)for(let i=0;i<20&&!app.spin;i++)await pause(75);
   if(initial)transitionSpin=app.spin;
-  if(transitionSpin){transitionSpin.start();await Promise.race([transitionSpin.front(initial?350:100),pause(2800)]);transitionSpin.stop();}
+  const contentReady=waitForVisibleContent();
+  if(transitionSpin){if(initial){transitionSpin.prepare();root.classList.add('intro-outgoing');await pause(430);root.classList.add('intro-spin-visible');}transitionSpin.start();await contentReady;await Promise.race([transitionSpin.front(initial?350:100),pause(2800)]);transitionSpin.stop();}
+  await contentReady;
+  await nextFrame();
   dockCoordinates();
-  root.classList.remove('intro-outgoing','intro-undocking','intro-done');
+  root.classList.remove('intro-outgoing','intro-undocking','intro-done','intro-spin-visible');
   root.classList.add('intro-playing','intro-docking');
-  await pause(1100);
+  await finishBackgroundFade();
   resetClasses();app.spin?.stop();busy=false;
 }
 async function cover(){
@@ -52,9 +120,11 @@ async function cover(){
   root.classList.add('intro-playing','intro-outgoing','intro-undocking');
   await nextFrame();
   transitionSpin=app.spin;
-  transitionSpin?.start();
+  transitionSpin?.prepare();
   root.classList.remove('intro-undocking');
-  await pause(700);
+  await pause(430);
+  if(transitionSpin){root.classList.add('intro-spin-visible');transitionSpin.start();}
+  await pause(270);
 }
 const pageScripts=new Set(['/assets/concept.js','/assets/library-common.js','/assets/artist-concept.js','/assets/music-concept.js','/assets/contacts.js','/assets/data/library-data.js']);
 function stylesheetURLs(doc,url){return [...doc.querySelectorAll('head link[rel="stylesheet"]')].map(l=>new URL(l.getAttribute('href'),url).href)}

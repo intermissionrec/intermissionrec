@@ -146,7 +146,7 @@ async function runIntro(){
   scene.add(pivot);addLighting(scene,depthAxis);fitCameraToObject(camera,pivot,depthAxis,upAxis);
   const root=document.documentElement;
   let raf=0,angle=0,last=0,pending=null;
-  const turn=Math.PI*2,period=2000;
+  const turn=Math.PI*2,period=2000/1.05;
   function draw(){pivot.rotation[upAxis]=-angle;renderer.render(scene,camera)}
   function tick(t){
     if(!raf)return;
@@ -160,6 +160,11 @@ async function runIntro(){
     draw();raf=requestAnimationFrame(tick);
   }
   app.spin={
+    prepare(){
+      if(raf)return;
+      angle=0;resizeRendererToCanvas(renderer,camera,canvas);draw();
+      root.classList.add('intro-model-ready');
+    },
     start(){
       if(raf)return;
       resizeRendererToCanvas(renderer,camera,canvas);draw();
