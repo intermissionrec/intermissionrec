@@ -342,3 +342,13 @@ html body .newsletter-modal .platform-link:hover{transform:none!important}
 @media(prefers-reduced-motion:reduce){
   html body :is(.scene .cta,.carousel-arrows button,.release-controls button,.next,.lib-glass:not(.detail-close),.newsletter-modal .platform-link,.error-404-page .runner-picker-btn,.error-404-page .error-404-home-link){transition:none!important}
 }
+
+/* Mobile glass: SVG backdrop displacement is unreliable on mobile browsers,
+   even when @supports reports that url() is accepted. Use native blur. */
+@media (max-width:919.98px){
+  html body .fixed-head .hero{
+    -webkit-backdrop-filter:blur(3px) saturate(1.55) brightness(1.14) !important;
+    backdrop-filter:blur(3px) saturate(1.55) brightness(1.14) !important;
+    background-color:transparent;
+  }
+}
