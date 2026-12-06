@@ -352,3 +352,22 @@ html body .newsletter-modal .platform-link:hover{transform:none!important}
     background-color:transparent;
   }
 }
+
+/* Minimal desktop scroll cue; no labels, controls or glass container. */
+.im-scroll-indicator{position:fixed;right:9px;top:calc(var(--header-h,100px) + 16px);bottom:20px;width:4px;border-radius:4px;background:#ffffff12;z-index:40;pointer-events:none;overflow:hidden}
+.im-scroll-indicator span{display:block;width:100%;height:calc(100% / var(--scroll-count,4));transform:translateY(calc(var(--scroll-index,0) * 100%));border-radius:4px;background:#ffffff46;transition:transform .65s cubic-bezier(.22,.75,.2,1)}
+.im-scroll-indicator[hidden],.intro-playing .im-scroll-indicator,.nav-open .im-scroll-indicator,.detail-open .im-scroll-indicator,.newsletter-open .im-scroll-indicator{display:none}
+@media(min-width:920px) and (pointer:fine){
+ html{scrollbar-width:thin;scrollbar-color:#ffffff40 transparent}
+ html::-webkit-scrollbar{display:block;width:5px}
+ html::-webkit-scrollbar-thumb{background:#ffffff40;border-radius:5px}
+ html::-webkit-scrollbar-track{background:transparent}
+ .catalogue-grid,.blog-band{scrollbar-width:thin;scrollbar-color:#ffffff40 transparent}
+}
+@media(max-width:919.98px),(pointer:coarse){
+ .im-scroll-indicator{display:none!important}
+ html,.catalogue-grid,.blog-band{scrollbar-width:none}
+ html::-webkit-scrollbar,.catalogue-grid::-webkit-scrollbar,.blog-band::-webkit-scrollbar{display:none}
+ .journey .viewport,body:not(.music-experience) .viewport{touch-action:none}
+}
+@media(prefers-reduced-motion:reduce){.im-scroll-indicator span{transition:none}}
