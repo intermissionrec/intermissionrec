@@ -371,3 +371,14 @@ html body .newsletter-modal .platform-link:hover{transform:none!important}
  .journey .viewport,body:not(.music-experience) .viewport{touch-action:none}
 }
 @media(prefers-reduced-motion:reduce){.im-scroll-indicator span{transition:none}}
+
+/* Fade and slide the desktop chapter indicator in after the page reveal. */
+@media (min-width: 920px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .intro-done .im-scroll-indicator:not([hidden]) {
+    animation: scrollbar-enter 350ms cubic-bezier(.22,.75,.2,1) both;
+  }
+  @keyframes scrollbar-enter {
+    from { opacity:0; transform:translateX(8px); }
+    to { opacity:1; transform:translateX(0); }
+  }
+}
